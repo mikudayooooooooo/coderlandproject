@@ -40,13 +40,24 @@ def function(message, history):
     
 # -------------------------------------------------------
 # 챗봇 객체를 생성해요.
+# demo = gr.ChatInterface(
+#     fn=function,
+#     # 3. title, theme 등 속성 설정하기
+#     title="그라디오 채팅봇",
+#     theme=gr.themes.Monochrome(),
+#     description="뭔가 물어보면 1000자 이내로 설명해주는 챗봇입니닷"
+# )
+
+# # 챗봇 객체를 실행해요.
+# demo.launch(share=True)
 demo = gr.ChatInterface(
     fn=function,
-    # 3. title, theme 등 속성 설정하기
     title="그라디오 채팅봇",
-    theme=gr.themes.Monochrome(),
     description="뭔가 물어보면 1000자 이내로 설명해주는 챗봇입니닷"
 )
 
-# 챗봇 객체를 실행해요.
-demo.launch(share=True)
+demo.launch(
+    theme=gr.themes.Monochrome(),
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 10000))
+)

@@ -44,7 +44,7 @@ demo = gr.ChatInterface(
     fn=function,
     # 3. title, theme 등 속성 설정하기
     title="그라디오 채팅봇",
-    theme='NoCrypt/miku',
+    theme=gr.themes.Monochrome(),
     description="뭔가 물어보면 1000자 이내로 설명해주는 챗봇입니닷"
 )
 
